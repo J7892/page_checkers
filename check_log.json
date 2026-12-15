@@ -31,9 +31,25 @@
       "timestamp": "2026-12-13 11:00 PM EST",
       "note": "No changes (4 companies tracked)",
       "exit_code": 0
+    },
+    "bc_oic": {
+      "id": "bc_oic",
+      "name": "B.C. Orders in Council",
+      "status": "OK",
+      "timestamp": "2026-12-14 07:18 PM EST",
+      "note": "Baseline initialized (165 OICs)",
+      "exit_code": 0
     }
   },
   "history": [
+    {
+      "id": "bc_oic",
+      "name": "B.C. Orders in Council",
+      "status": "OK",
+      "timestamp": "2026-12-14 07:18 PM EST",
+      "note": "Baseline initialized (165 OICs)",
+      "exit_code": 0
+    },
     {
       "id": "alberta_petition",
       "name": "Alberta Petition Financial Statement",
@@ -643,5 +659,5 @@
       "exit_code": 0
     }
   ],
-  "updated_at": "2026-12-13 11:01 PM EST"
+  "updated_at": "2026-12-14 07:18 PM EST"
 }

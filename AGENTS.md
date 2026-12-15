@@ -11,6 +11,7 @@ This repository monitors websites for changes on a schedule using GitHub Actions
   - `checkers/text.py`: Generic text/CSS-selector diff monitor across one or more URLs (`"type": "text"`).
   - `checkers/table_cell.py`: Generic HTML table row/cell monitor (`"type": "table_cell"`).
   - `checkers/bc_foi.py`: Custom B.C. FOI Open Information Catalogue crawler (`"type": "bc_foi"`).
+  - `checkers/bc_oic.py`: Custom B.C. Laws Orders in Council Civix XML crawler and Google AI Studio Gemini PDF summarizer (`"type": "bc_oic"`, requires `GEMINI_API_KEY` secret when summarizing new OICs).
   - `checkers/ontario_cbl.py`: Custom Ontario Consumer Beware List crawler (`"type": "ontario_cbl"`).
 - `monitor_utils.py`: Shared helpers (`CheckOutcome`, `MonitorError`, `fetch_with_retries`, `get_html_diff`, `write_github_output`, `write_github_output_multiline`, Toronto time formatting).
 - `.github/workflows/monitor.yml`: Single 3-stage matrix workflow (`prepare` -> `check` matrix -> `update-log`).
@@ -23,7 +24,7 @@ This repository monitors websites for changes on a schedule using GitHub Actions
 1. Add a new object to `"monitors"` in `monitors.json`:
    - For `"type": "text"`, provide `"url"` (or `"urls": {"key": "https://..."}`), optional `"selector"` (CSS selector, e.g. `"main"`), and `"state_file": "status_<id>.json"`.
    - For `"type": "table_cell"`, provide `"url"`, `"row_match"`, `"cell_index"`, and `"state_file": "status_<id>.txt"`.
-2. Reuse the existing cron in `"schedules"` (`"0 13,17,21 * * *"`), or add a new `- cron:` line to `.github/workflows/monitor.yml` (and optionally add its label to `CRON_LABELS_TORONTO` in `run_monitors.py`).
+2. Reuse an existing cron in `"schedules"` (e.g. `"0 13,17,21 * * *"` for 3x-daily or `"0 13 * * *"` for daily 8:00 AM EST), or add a new `- cron:` line to `.github/workflows/monitor.yml` (and optionally add its label to `CRON_LABELS_TORONTO` in `run_monitors.py`).
 3. Refresh `CHECK_LOG.md` with `python3 -S run_monitors.py --render-log`.
 
 ### Complex page (custom API, embedded JSON, or multi-page crawl)
@@ -47,6 +48,7 @@ Run these after any edit:
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 -S run_monitors.py --select-matrix --schedule "0 13 * * *"
 python3 -S run_monitors.py --select-matrix --schedule "0 13,17,21 * * *"
 python3 -S run_monitors.py --render-log
 ```

@@ -5,15 +5,27 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from checkers import bc_foi, ontario_cbl, table_cell, text
+from checkers import bc_foi, bc_oic, ontario_cbl, table_cell, text
 from monitor_utils import MonitorError, get_html_diff, write_github_output_multiline
 import run_monitors
 
 
 class FakeResponse:
-    def __init__(self, text_body, status_code=200):
+    def __init__(self, text_body="", status_code=200, content=None, headers=None, json_data=None):
         self.text = text_body
         self.status_code = status_code
+        self.content = (
+            content
+            if content is not None
+            else text_body.encode("utf-8")
+        )
+        self.headers = headers or {}
+        self._json_data = json_data
+
+    def json(self):
+        if self._json_data is not None:
+            return self._json_data
+        return json.loads(self.text)
 
     def raise_for_status(self):
         if self.status_code >= 400:
@@ -222,6 +234,219 @@ class TestBcFoiHandler(unittest.TestCase):
             )
 
 
+class TestBcOicHandler(unittest.TestCase):
+    ROOT_XML = """<?xml version="1.0"?>
+    <root>
+      <dir>
+        <CIVIX_DOCUMENT_TITLE>2027</CIVIX_DOCUMENT_TITLE>
+        <CIVIX_DOCUMENT_ID>yr_2027</CIVIX_DOCUMENT_ID>
+        <CIVIX_DOCUMENT_VISIBLE>true</CIVIX_DOCUMENT_VISIBLE>
+      </dir>
+      <dir>
+        <CIVIX_DOCUMENT_TITLE>2026</CIVIX_DOCUMENT_TITLE>
+        <CIVIX_DOCUMENT_ID>yr_2026</CIVIX_DOCUMENT_ID>
+        <CIVIX_DOCUMENT_VISIBLE>true</CIVIX_DOCUMENT_VISIBLE>
+      </dir>
+      <dir>
+        <CIVIX_DOCUMENT_TITLE>media</CIVIX_DOCUMENT_TITLE>
+        <CIVIX_DOCUMENT_ID>media_hidden</CIVIX_DOCUMENT_ID>
+        <CIVIX_DOCUMENT_VISIBLE>false</CIVIX_DOCUMENT_VISIBLE>
+      </dir>
+    </root>"""
+
+    YEAR_2027_XML = """<?xml version="1.0"?>
+    <root>
+      <dir>
+        <CIVIX_DOCUMENT_TITLE>Resumes</CIVIX_DOCUMENT_TITLE>
+        <CIVIX_DOCUMENT_ID>2027_resumes</CIVIX_DOCUMENT_ID>
+        <CIVIX_DOCUMENT_VISIBLE>true</CIVIX_DOCUMENT_VISIBLE>
+      </dir>
+      <dir>
+        <CIVIX_DOCUMENT_TITLE>0001-0099</CIVIX_DOCUMENT_TITLE>
+        <CIVIX_DOCUMENT_ID>2027_b1</CIVIX_DOCUMENT_ID>
+        <CIVIX_DOCUMENT_VISIBLE>true</CIVIX_DOCUMENT_VISIBLE>
+      </dir>
+    </root>"""
+
+    YEAR_2026_XML = """<?xml version="1.0"?>
+    <root>
+      <dir>
+        <CIVIX_DOCUMENT_TITLE>Resumes</CIVIX_DOCUMENT_TITLE>
+        <CIVIX_DOCUMENT_ID>2026_resumes</CIVIX_DOCUMENT_ID>
+        <CIVIX_DOCUMENT_VISIBLE>true</CIVIX_DOCUMENT_VISIBLE>
+      </dir>
+      <dir>
+        <CIVIX_DOCUMENT_TITLE>0300-0399</CIVIX_DOCUMENT_TITLE>
+        <CIVIX_DOCUMENT_ID>2026_b3</CIVIX_DOCUMENT_ID>
+        <CIVIX_DOCUMENT_VISIBLE>true</CIVIX_DOCUMENT_VISIBLE>
+      </dir>
+      <dir>
+        <CIVIX_DOCUMENT_TITLE>0400-0499</CIVIX_DOCUMENT_TITLE>
+        <CIVIX_DOCUMENT_ID>2026_b4</CIVIX_DOCUMENT_ID>
+        <CIVIX_DOCUMENT_VISIBLE>true</CIVIX_DOCUMENT_VISIBLE>
+      </dir>
+    </root>"""
+
+    BATCH_2026_B4_XML = """<?xml version="1.0"?>
+    <root>
+      <document>
+        <CIVIX_DOCUMENT_TITLE>0464-2026</CIVIX_DOCUMENT_TITLE>
+        <CIVIX_DOCUMENT_ID>0464_2026</CIVIX_DOCUMENT_ID>
+        <CIVIX_DOCUMENT_ORDER>464</CIVIX_DOCUMENT_ORDER>
+        <CIVIX_DOCUMENT_EXT>pdf</CIVIX_DOCUMENT_EXT>
+        <CIVIX_DOCUMENT_VISIBLE>true</CIVIX_DOCUMENT_VISIBLE>
+      </document>
+      <document>
+        <CIVIX_DOCUMENT_TITLE>0465-2026</CIVIX_DOCUMENT_TITLE>
+        <CIVIX_DOCUMENT_ID>0465_2026</CIVIX_DOCUMENT_ID>
+        <CIVIX_DOCUMENT_ORDER>465</CIVIX_DOCUMENT_ORDER>
+        <CIVIX_DOCUMENT_EXT>pdf</CIVIX_DOCUMENT_EXT>
+        <CIVIX_DOCUMENT_VISIBLE>true</CIVIX_DOCUMENT_VISIBLE>
+      </document>
+    </root>"""
+
+    BATCH_2027_B1_XML = """<?xml version="1.0"?>
+    <root>
+      <document>
+        <CIVIX_DOCUMENT_TITLE>0001-2027</CIVIX_DOCUMENT_TITLE>
+        <CIVIX_DOCUMENT_ID>0001_2027</CIVIX_DOCUMENT_ID>
+        <CIVIX_DOCUMENT_ORDER>1</CIVIX_DOCUMENT_ORDER>
+        <CIVIX_DOCUMENT_EXT>pdf</CIVIX_DOCUMENT_EXT>
+        <CIVIX_DOCUMENT_VISIBLE>true</CIVIX_DOCUMENT_VISIBLE>
+      </document>
+    </root>"""
+
+    def _sample_config(self, state_file):
+        return {
+            "id": "bc_oic",
+            "name": "B.C. Orders in Council",
+            "type": "bc_oic",
+            "url": "https://www.bclaws.gov.bc.ca/civix/content/oic/oic_cur/?xsl=/templates/browse.xsl",
+            "content_base_url": "https://www.bclaws.gov.bc.ca/civix/content/oic/oic_cur",
+            "document_base_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur",
+            "recent_batches": 2,
+            "request_delay_seconds": 0,
+            "gemini_model": "gemini-flash-latest",
+            "gemini_fallback_models": ["gemini-flash-lite-latest"],
+            "state_file": str(state_file),
+        }
+
+    def _fake_fetch(self, url, headers=None, timeout=60):
+        mapping = {
+            "https://www.bclaws.gov.bc.ca/civix/content/oic/oic_cur/": FakeResponse(self.ROOT_XML),
+            "https://www.bclaws.gov.bc.ca/civix/content/oic/oic_cur/yr_2027/": FakeResponse(self.YEAR_2027_XML),
+            "https://www.bclaws.gov.bc.ca/civix/content/oic/oic_cur/yr_2026/": FakeResponse(self.YEAR_2026_XML),
+            "https://www.bclaws.gov.bc.ca/civix/content/oic/oic_cur/yr_2027/2027_b1/": FakeResponse(self.BATCH_2027_B1_XML),
+            "https://www.bclaws.gov.bc.ca/civix/content/oic/oic_cur/yr_2026/2026_b4/": FakeResponse(self.BATCH_2026_B4_XML),
+            "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0465_2026": FakeResponse(
+                content=b"%PDF-1.4 fake pdf 0465"
+            ),
+            "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0001_2027": FakeResponse(
+                content=b"%PDF-1.4 fake pdf 0001"
+            ),
+        }
+        if url in mapping:
+            return mapping[url]
+        raise AssertionError(f"Unexpected BC Laws URL: {url}")
+
+    def test_initial_baseline_crosses_year_boundary_and_skips_resumes(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "status_bc_oic.json"
+            with patch("checkers.bc_oic.fetch_with_retries", side_effect=self._fake_fetch):
+                outcome = bc_oic.run(self._sample_config(state_path))
+
+            self.assertFalse(outcome.changed)
+            self.assertTrue(outcome.initial_baseline)
+            saved = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(
+                saved["oics"],
+                {
+                    "0001_2027": "2027-0001",
+                    "0464_2026": "2026-0464",
+                    "0465_2026": "2026-0465",
+                },
+            )
+
+    def test_new_oics_summarized_via_gemini_with_fallback_and_escaping(self):
+        post_calls = []
+
+        def fake_gemini_post(endpoint, headers=None, json=None, timeout=90):
+            post_calls.append((endpoint, headers))
+            if "gemini-flash-latest" in endpoint:
+                return FakeResponse("Not found", status_code=404)
+            summary_payload = {
+                "oic_number": "465",
+                "approved_date": "December 15, 2026",
+                "ministry_or_authority": "Ministry of Finance & <Board>",
+                "summary": "Appoints <script>alert(1)</script> to board.",
+            }
+            return FakeResponse(
+                status_code=200,
+                json_data={
+                    "candidates": [
+                        {
+                            "content": {
+                                "parts": [
+                                    {"thought": True, "text": "Internal reasoning MUST NOT appear"},
+                                    {"text": f"```json\n{__import__('json').dumps(summary_payload)}\n```"},
+                                ]
+                            }
+                        }
+                    ]
+                },
+            )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "status_bc_oic.json"
+            state_path.write_text(
+                json.dumps({"oics": {"0464_2026": "2026-0464"}}), encoding="utf-8"
+            )
+            with patch("checkers.bc_oic.fetch_with_retries", side_effect=self._fake_fetch):
+                with patch("requests.post", side_effect=fake_gemini_post):
+                    with patch.dict(os.environ, {"GEMINI_API_KEY": "test-secret-key"}):
+                        outcome = bc_oic.run(self._sample_config(state_path))
+
+            self.assertTrue(outcome.changed)
+            self.assertEqual(outcome.summary, "2 New Order(s) in Council")
+            self.assertTrue(all(h.get("x-goog-api-key") == "test-secret-key" for _, h in post_calls))
+            self.assertNotIn("Internal reasoning", outcome.email_html)
+            self.assertNotIn("<script>alert(1)</script>", outcome.email_html)
+            self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", outcome.email_html)
+            self.assertIn("Ministry of Finance &amp; &lt;Board&gt;", outcome.email_html)
+            # Chronological ordering: 0465-2026 appears before 0001-2027
+            self.assertLess(
+                outcome.email_html.index("0465-2026"),
+                outcome.email_html.index("0001-2027"),
+            )
+            saved = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertIn("0465_2026", saved["oics"])
+            self.assertIn("0001_2027", saved["oics"])
+
+    def test_missing_api_key_with_new_oics_raises_without_advancing_state(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "status_bc_oic.json"
+            initial_state = {"oics": {"0464_2026": "2026-0464"}}
+            state_path.write_text(json.dumps(initial_state), encoding="utf-8")
+            env_without_key = {k: v for k, v in os.environ.items() if k != "GEMINI_API_KEY"}
+            with patch("checkers.bc_oic.fetch_with_retries", side_effect=self._fake_fetch):
+                with patch.dict(os.environ, env_without_key, clear=True):
+                    with self.assertRaises(MonitorError) as ctx:
+                        bc_oic.run(self._sample_config(state_path))
+            self.assertEqual(ctx.exception.exit_code, 3)
+            self.assertEqual(
+                json.loads(state_path.read_text(encoding="utf-8")), initial_state
+            )
+
+    def test_non_pdf_response_raises_detail_fetch_error(self):
+        with patch(
+            "checkers.bc_oic.fetch_with_retries",
+            return_value=FakeResponse("<html>Server error</html>"),
+        ):
+            with self.assertRaises(MonitorError) as ctx:
+                bc_oic.fetch_oic_pdf_bytes("https://example.com/bad.pdf")
+        self.assertEqual(ctx.exception.exit_code, 4)
+
+
 class TestTextHandlerAndDiff(unittest.TestCase):
     def test_extract_page_lines_strips_scripts_and_scopes_selector(self):
         html = """
@@ -411,12 +636,28 @@ class TestOntarioHandler(unittest.TestCase):
 class TestDispatcherAndCheckLog(unittest.TestCase):
     def test_schedule_selection_matches_configured_monitors(self):
         monitors = run_monitors.load_monitors("monitors.json")
-        scheduled_ids = [
+        morning_ids = [
+            m["id"]
+            for m in run_monitors.select_monitors(monitors, schedule="0 13 * * *")
+        ]
+        self.assertEqual(
+            morning_ids,
+            ["alberta_petition", "bc_foi", "centurion", "ontario_cbl", "bc_oic"],
+        )
+        afternoon_ids = [
+            m["id"]
+            for m in run_monitors.select_monitors(monitors, schedule="0 17 * * *")
+        ]
+        self.assertEqual(
+            afternoon_ids,
+            ["alberta_petition", "bc_foi", "centurion", "ontario_cbl"],
+        )
+        tri_daily_ids = [
             m["id"]
             for m in run_monitors.select_monitors(monitors, schedule="0 13,17,21 * * *")
         ]
         self.assertEqual(
-            scheduled_ids,
+            tri_daily_ids,
             ["alberta_petition", "bc_foi", "centurion", "ontario_cbl"],
         )
 

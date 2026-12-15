@@ -2,8 +2,11 @@ name: Page Checkers
 
 on:
   schedule:
-    # Runs daily at 8:00 AM, 12:00 PM, and 4:00 PM EST (13:00, 17:00, 21:00 UTC)
-    - cron: '0 13,17,21 * * *'
+    # Daily at 8:00 AM EST / 9:00 AM EDT (13:00 UTC) — runs daily + 3x-daily monitors
+    - cron: '0 13 * * *'
+    # Daily at 12:00 PM & 4:00 PM EST / 1:00 PM & 5:00 PM EDT (17:00, 21:00 UTC) — runs 3x-daily monitors
+    - cron: '0 17 * * *'
+    - cron: '0 21 * * *'
   workflow_dispatch:
     inputs:
       monitor_id:
@@ -78,6 +81,7 @@ jobs:
           MONITOR_ID: ${{ matrix.id }}
           SEND_TEST_EMAIL: ${{ github.event.inputs.send_test_email || 'false' }}
           RESULT_FILE: ${{ runner.temp }}/check-result-${{ matrix.id }}.json
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           ARGS=(--id "$MONITOR_ID" --result-file "$RESULT_FILE")
           if [ "$SEND_TEST_EMAIL" = "true" ]; then

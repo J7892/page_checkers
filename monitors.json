@@ -66,6 +66,31 @@
       ],
       "email_subject_prefix": "Ontario Consumer Beware List Alert",
       "email_link_label": "Ontario Consumer Beware List (Ticket Sales)"
+    },
+    {
+      "id": "bc_oic",
+      "name": "B.C. Orders in Council",
+      "type": "bc_oic",
+      "enabled": true,
+      "url": "https://www.bclaws.gov.bc.ca/civix/content/oic/oic_cur/?xsl=/templates/browse.xsl",
+      "content_base_url": "https://www.bclaws.gov.bc.ca/civix/content/oic/oic_cur",
+      "document_base_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur",
+      "recent_batches": 2,
+      "max_stored_ids": 1000,
+      "max_pdfs_per_run": 30,
+      "gemini_model": "gemini-3.8-flash",
+      "gemini_fallback_models": [
+        "gemini-flash-latest",
+        "gemini-3.6-flash",
+        "gemini-flash-lite-latest"
+      ],
+      "request_delay_seconds": 4,
+      "state_file": "status_bc_oic.json",
+      "schedules": [
+        "0 13 * * *"
+      ],
+      "email_subject_prefix": "B.C. Orders in Council Digest",
+      "email_link_label": "B.C. Orders in Council Archive"
     }
   ]
 }
