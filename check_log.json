@@ -4,7 +4,7 @@
       "id": "alberta_petition",
       "name": "Alberta Petition Financial Statement",
       "status": "OK",
-      "timestamp": "2026-12-16 04:23 AM EST",
+      "timestamp": "2026-12-16 04:28 PM EST",
       "note": "No changes (Due: September 3, 2026)",
       "exit_code": 0
     },
@@ -12,7 +12,7 @@
       "id": "bc_foi",
       "name": "B.C. FOI Completed Requests",
       "status": "OK",
-      "timestamp": "2026-12-16 04:23 AM EST",
+      "timestamp": "2026-12-16 04:28 PM EST",
       "note": "No changes (20 checked, 139 tracked)",
       "exit_code": 0
     },
@@ -20,7 +20,7 @@
       "id": "centurion",
       "name": "The Centurion Project",
       "status": "OK",
-      "timestamp": "2026-12-16 04:23 AM EST",
+      "timestamp": "2026-12-16 04:28 PM EST",
       "note": "No changes (2 page(s))",
       "exit_code": 0
     },
@@ -28,7 +28,7 @@
       "id": "ontario_cbl",
       "name": "Ontario Consumer Beware List (Ticket Sales)",
       "status": "OK",
-      "timestamp": "2026-12-16 04:23 AM EST",
+      "timestamp": "2026-12-16 04:28 PM EST",
       "note": "No changes (4 companies tracked)",
       "exit_code": 0
     },
@@ -36,12 +36,52 @@
       "id": "bc_oic",
       "name": "B.C. Orders in Council",
       "status": "CHANGED",
-      "timestamp": "2026-12-16 01:14 AM EST",
-      "note": "1 New Order(s) in Council",
+      "timestamp": "2026-12-16 04:28 PM EST",
+      "note": "2 New Order(s) in Council",
       "exit_code": 0
     }
   },
   "history": [
+    {
+      "id": "alberta_petition",
+      "name": "Alberta Petition Financial Statement",
+      "status": "OK",
+      "timestamp": "2026-12-16 04:28 PM EST",
+      "note": "No changes (Due: September 3, 2026)",
+      "exit_code": 0
+    },
+    {
+      "id": "bc_foi",
+      "name": "B.C. FOI Completed Requests",
+      "status": "OK",
+      "timestamp": "2026-12-16 04:28 PM EST",
+      "note": "No changes (20 checked, 139 tracked)",
+      "exit_code": 0
+    },
+    {
+      "id": "centurion",
+      "name": "The Centurion Project",
+      "status": "OK",
+      "timestamp": "2026-12-16 04:28 PM EST",
+      "note": "No changes (2 page(s))",
+      "exit_code": 0
+    },
+    {
+      "id": "ontario_cbl",
+      "name": "Ontario Consumer Beware List (Ticket Sales)",
+      "status": "OK",
+      "timestamp": "2026-12-16 04:28 PM EST",
+      "note": "No changes (4 companies tracked)",
+      "exit_code": 0
+    },
+    {
+      "id": "bc_oic",
+      "name": "B.C. Orders in Council",
+      "status": "CHANGED",
+      "timestamp": "2026-12-16 04:28 PM EST",
+      "note": "2 New Order(s) in Council",
+      "exit_code": 0
+    },
     {
       "id": "alberta_petition",
       "name": "Alberta Petition Financial Statement",
@@ -763,5 +803,5 @@
       "exit_code": 0
     }
   ],
-  "updated_at": "2026-12-16 04:23 AM EST"
+  "updated_at": "2026-12-16 04:30 PM EST"
 }
