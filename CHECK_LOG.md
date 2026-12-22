@@ -1,21 +1,26 @@
 # Page Checkers — Check Log
 
-_Last updated: **2026-12-21 09:29 PM EST**_
+_Last updated: **2026-12-22 02:57 PM EST**_
 
 ## Latest Status
 
 | Monitor | State | Last Checked (Toronto) | Schedule | Details |
 | :--- | :--- | :--- | :--- | :--- |
-| **Alberta Petition Financial Statement** (`alberta_petition`) | ✅ OK | 2026-12-21 09:28 PM EST | Daily 8:00 AM, 12:00 PM, 4:00 PM EST (9 AM, 1 PM, 5 PM EDT) | No changes (Due: September 3, 2026) |
-| **B.C. FOI Completed Requests** (`bc_foi`) | ✅ OK | 2026-12-21 09:28 PM EST | Daily 8:00 AM, 12:00 PM, 4:00 PM EST (9 AM, 1 PM, 5 PM EDT) | No changes (20 checked, 143 tracked) |
-| **The Centurion Project** (`centurion`) | ✅ OK | 2026-12-21 09:28 PM EST | Daily 8:00 AM, 12:00 PM, 4:00 PM EST (9 AM, 1 PM, 5 PM EDT) | No changes (2 page(s)) |
-| **Ontario Consumer Beware List (Ticket Sales)** (`ontario_cbl`) | ✅ OK | 2026-12-21 09:28 PM EST | Daily 8:00 AM, 12:00 PM, 4:00 PM EST (9 AM, 1 PM, 5 PM EDT) | No changes (4 companies tracked) |
-| **B.C. Orders in Council** (`bc_oic`) | 🔔 Changed | 2026-12-21 04:24 PM EST | Daily 8:00 AM EST (9:00 AM EDT) | 2 New Order(s) in Council |
+| **Alberta Petition Financial Statement** (`alberta_petition`) | ✅ OK | 2026-12-22 02:46 PM EST | Daily 8:00 AM, 12:00 PM, 4:00 PM EST (9 AM, 1 PM, 5 PM EDT) | No changes (Due: September 3, 2026) |
+| **B.C. FOI Completed Requests** (`bc_foi`) | ✅ OK | 2026-12-22 02:46 PM EST | Daily 8:00 AM, 12:00 PM, 4:00 PM EST (9 AM, 1 PM, 5 PM EDT) | No changes (20 checked, 143 tracked) |
+| **The Centurion Project** (`centurion`) | ✅ OK | 2026-12-22 02:46 PM EST | Daily 8:00 AM, 12:00 PM, 4:00 PM EST (9 AM, 1 PM, 5 PM EDT) | No changes (2 page(s)) |
+| **Ontario Consumer Beware List (Ticket Sales)** (`ontario_cbl`) | ✅ OK | 2026-12-22 02:46 PM EST | Daily 8:00 AM, 12:00 PM, 4:00 PM EST (9 AM, 1 PM, 5 PM EDT) | No changes (4 companies tracked) |
+| **B.C. Orders in Council** (`bc_oic`) | 🔔 Changed | 2026-12-22 02:46 PM EST | Daily 8:00 AM EST (9:00 AM EDT) | 4 New Order(s) in Council |
 
 ## Recent Check History (Newest 100 Runs)
 
 | Timestamp (Toronto) | Monitor | Result | Details |
 | :--- | :--- | :--- | :--- |
+| 2026-12-22 02:46 PM EST | Alberta Petition Financial Statement | ✅ OK | No changes (Due: September 3, 2026) |
+| 2026-12-22 02:46 PM EST | B.C. FOI Completed Requests | ✅ OK | No changes (20 checked, 143 tracked) |
+| 2026-12-22 02:46 PM EST | The Centurion Project | ✅ OK | No changes (2 page(s)) |
+| 2026-12-22 02:46 PM EST | Ontario Consumer Beware List (Ticket Sales) | ✅ OK | No changes (4 companies tracked) |
+| 2026-12-22 02:46 PM EST | B.C. Orders in Council | 🔔 Changed | 4 New Order(s) in Council |
 | 2026-12-21 09:28 PM EST | Alberta Petition Financial Statement | ✅ OK | No changes (Due: September 3, 2026) |
 | 2026-12-21 09:28 PM EST | B.C. FOI Completed Requests | ✅ OK | No changes (20 checked, 143 tracked) |
 | 2026-12-21 09:28 PM EST | The Centurion Project | ✅ OK | No changes (2 page(s)) |
@@ -111,8 +116,3 @@ _Last updated: **2026-12-21 09:29 PM EST**_
 | 2026-12-13 11:01 PM EST | Alberta Petition Financial Statement | ✅ OK | No changes (Due: September 3, 2026) |
 | 2026-12-13 11:01 PM EST | B.C. FOI Completed Requests | ✅ OK | No changes (20 checked, 137 tracked) |
 | 2026-12-13 11:01 PM EST | The Centurion Project | ✅ OK | No changes (2 page(s)) |
-| 2026-12-13 11:00 PM EST | Ontario Consumer Beware List (Ticket Sales) | ✅ OK | No changes (4 companies tracked) |
-| 2026-12-12 11:57 PM EST | Alberta Petition Financial Statement | ✅ OK | No changes (Due: September 3, 2026) |
-| 2026-12-12 11:57 PM EST | B.C. FOI Completed Requests | ✅ OK | No changes (20 checked, 137 tracked) |
-| 2026-12-12 11:57 PM EST | The Centurion Project | ✅ OK | No changes (2 page(s)) |
-| 2026-12-12 11:57 PM EST | Ontario Consumer Beware List (Ticket Sales) | ✅ OK | No changes (4 companies tracked) |
