@@ -4,7 +4,7 @@
       "id": "alberta_petition",
       "name": "Alberta Petition Financial Statement",
       "status": "OK",
-      "timestamp": "2026-12-25 07:44 PM EST",
+      "timestamp": "2026-12-26 12:54 PM EST",
       "note": "No changes (Due: September 3, 2026)",
       "exit_code": 0
     },
@@ -12,7 +12,7 @@
       "id": "bc_foi",
       "name": "B.C. FOI Completed Requests",
       "status": "OK",
-      "timestamp": "2026-12-25 07:44 PM EST",
+      "timestamp": "2026-12-26 12:54 PM EST",
       "note": "No changes (20 checked, 146 tracked)",
       "exit_code": 0
     },
@@ -20,28 +20,68 @@
       "id": "centurion",
       "name": "The Centurion Project",
       "status": "OK",
-      "timestamp": "2026-12-25 07:44 PM EST",
+      "timestamp": "2026-12-26 12:54 PM EST",
       "note": "No changes (2 page(s))",
       "exit_code": 0
     },
     "ontario_cbl": {
       "id": "ontario_cbl",
       "name": "Ontario Consumer Beware List (Ticket Sales)",
-      "status": "OK",
-      "timestamp": "2026-12-25 07:44 PM EST",
-      "note": "No changes (4 companies tracked)",
-      "exit_code": 0
+      "status": "ERROR",
+      "timestamp": "2026-12-26 12:54 PM EST",
+      "note": "Failed to fetch company details for 'SeatGeek Canada Inc.': Failed to fetch https://www.consumerbewarelist.mgs.gov.on.ca/en/CBL/businessdetail/e60db8aa-9225-ee11-9965-0022483c5c6e: HTTPSConnectionPool(host='www.consumerbewarelist.mgs.gov.on.ca', port=443): Read timed out. (read timeout=20)",
+      "exit_code": 4
     },
     "bc_oic": {
       "id": "bc_oic",
       "name": "B.C. Orders in Council",
       "status": "OK",
-      "timestamp": "2026-12-25 02:08 PM EST",
+      "timestamp": "2026-12-26 12:54 PM EST",
       "note": "No changes (108 checked, 208 tracked)",
       "exit_code": 0
     }
   },
   "history": [
+    {
+      "id": "alberta_petition",
+      "name": "Alberta Petition Financial Statement",
+      "status": "OK",
+      "timestamp": "2026-12-26 12:54 PM EST",
+      "note": "No changes (Due: September 3, 2026)",
+      "exit_code": 0
+    },
+    {
+      "id": "bc_foi",
+      "name": "B.C. FOI Completed Requests",
+      "status": "OK",
+      "timestamp": "2026-12-26 12:54 PM EST",
+      "note": "No changes (20 checked, 146 tracked)",
+      "exit_code": 0
+    },
+    {
+      "id": "centurion",
+      "name": "The Centurion Project",
+      "status": "OK",
+      "timestamp": "2026-12-26 12:54 PM EST",
+      "note": "No changes (2 page(s))",
+      "exit_code": 0
+    },
+    {
+      "id": "ontario_cbl",
+      "name": "Ontario Consumer Beware List (Ticket Sales)",
+      "status": "ERROR",
+      "timestamp": "2026-12-26 12:54 PM EST",
+      "note": "Failed to fetch company details for 'SeatGeek Canada Inc.': Failed to fetch https://www.consumerbewarelist.mgs.gov.on.ca/en/CBL/businessdetail/e60db8aa-9225-ee11-9965-0022483c5c6e: HTTPSConnectionPool(host='www.consumerbewarelist.mgs.gov.on.ca', port=443): Read timed out. (read timeout=20)",
+      "exit_code": 4
+    },
+    {
+      "id": "bc_oic",
+      "name": "B.C. Orders in Council",
+      "status": "OK",
+      "timestamp": "2026-12-26 12:54 PM EST",
+      "note": "No changes (108 checked, 208 tracked)",
+      "exit_code": 0
+    },
     {
       "id": "alberta_petition",
       "name": "Alberta Petition Financial Statement",
@@ -801,47 +841,7 @@
       "timestamp": "2026-12-18 06:59 PM EST",
       "note": "No changes (4 companies tracked)",
       "exit_code": 0
-    },
-    {
-      "id": "alberta_petition",
-      "name": "Alberta Petition Financial Statement",
-      "status": "OK",
-      "timestamp": "2026-12-18 03:56 PM EST",
-      "note": "No changes (Due: September 3, 2026)",
-      "exit_code": 0
-    },
-    {
-      "id": "bc_foi",
-      "name": "B.C. FOI Completed Requests",
-      "status": "OK",
-      "timestamp": "2026-12-18 03:56 PM EST",
-      "note": "No changes (20 checked, 141 tracked)",
-      "exit_code": 0
-    },
-    {
-      "id": "centurion",
-      "name": "The Centurion Project",
-      "status": "OK",
-      "timestamp": "2026-12-18 03:56 PM EST",
-      "note": "No changes (2 page(s))",
-      "exit_code": 0
-    },
-    {
-      "id": "ontario_cbl",
-      "name": "Ontario Consumer Beware List (Ticket Sales)",
-      "status": "OK",
-      "timestamp": "2026-12-18 03:57 PM EST",
-      "note": "No changes (4 companies tracked)",
-      "exit_code": 0
-    },
-    {
-      "id": "alberta_petition",
-      "name": "Alberta Petition Financial Statement",
-      "status": "OK",
-      "timestamp": "2026-12-18 12:57 PM EST",
-      "note": "No changes (Due: September 3, 2026)",
-      "exit_code": 0
     }
   ],
-  "updated_at": "2026-12-25 07:45 PM EST"
+  "updated_at": "2026-12-26 12:55 PM EST"
 }
